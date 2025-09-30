@@ -1,0 +1,17 @@
+// This will become i2c-5 in Linux
+&lpi2c6 {
+	i2c-mux@77 {
+		status = "okay";
+		i2c@0 {
+			status = "okay";
+			tmp75@48 {
+				compatible = "ti,tmp75";
+				reg = <0x48>;
+			};
+			tmp75@4e {
+				compatible = "ti,tmp75";
+				reg = <0x4e>;
+			};
+		};
+	};
+};
