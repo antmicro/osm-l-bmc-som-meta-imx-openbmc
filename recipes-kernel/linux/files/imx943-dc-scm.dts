@@ -22,11 +22,11 @@
 	aliases {
 		ethernet0 = &enetc0;
 		mmc0 = &usdhc1;
-		serial0 = &lpuart1;
+		serial0 = &lpuart11;
 	};
 
 	chosen {
-		stdout-path = &lpuart1;
+		stdout-path = &lpuart11;
 	};
 
 	cm70: imx943-cm70 {
@@ -281,6 +281,7 @@
 	status = "okay";
 };
 
+
 &ele_if0 {
 	memory-region = <&ele_reserved>;
 };
@@ -329,10 +330,10 @@
 	};
 };
 
-&lpuart1 {
+&lpuart11 {
 	/* console */
 	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_uart1>;
+	pinctrl-0 = <&pinctrl_uart11>;
 	status = "okay";
 };
 
@@ -733,10 +734,10 @@
 		>;
 	};
 
-	pinctrl_uart1: uart1grp {
+	pinctrl_uart11: uart11grp {
 		fsl,pins = <
-			IMX94_PAD_UART1_TXD__LPUART1_TX		0x31e
-			IMX94_PAD_UART1_RXD__LPUART1_RX		0x31e
+			IMX94_PAD_GPIO_IO24__LPUART11_TX		0x31e
+			IMX94_PAD_GPIO_IO25__LPUART11_RX		0x31e
 		>;
 	};
 
