@@ -1,0 +1,30 @@
+From f18f9243f1c8d404b32f0dad2529b7c5a1908145 Mon Sep 17 00:00:00 2001
+From: Sebastian Mroz <smroz@antmicro.com>
+Date: Mon, 27 Apr 2026 16:44:28 +0200
+Subject: [PATCH 4/4] imx94: force USB gadget high-speed
+
+The DC-SCM USB connector is USB2-only. Keep the DWC3 gadget at USB2.0 in U-Boot/Fastboot.
+
+Upstream-Status: Inappropriate [board-specific]
+---
+ board/freescale/imx94_evk/imx94_evk.c | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/board/freescale/imx94_evk/imx94_evk.c b/board/freescale/imx94_evk/imx94_evk.c
+index 3356912..73213ea 100644
+--- a/board/freescale/imx94_evk/imx94_evk.c
++++ b/board/freescale/imx94_evk/imx94_evk.c
+@@ -122,11 +122,7 @@ static void setup_typec(void)
+ #define PHY_CTRL6_ALT_CLK_SEL		BIT(0)
+ 
+ static struct dwc3_device dwc3_device_data = {
+-#ifdef CONFIG_XPL_BUILD
+ 	.maximum_speed = USB_SPEED_HIGH,
+-#else
+-	.maximum_speed = USB_SPEED_SUPER,
+-#endif
+ 	.base = USB1_BASE_ADDR,
+ 	.dr_mode = USB_DR_MODE_PERIPHERAL,
+ 	.index = 0,
+-- 
+2.54.0
