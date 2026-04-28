@@ -316,6 +316,30 @@
 	status = "okay";
 };
 
+&lpi2c5 {
+	clock-frequency = <400000>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&pinctrl_lpi2c5>;
+	status = "okay";
+
+	hpm_inlet_temp: tmp75@48 {
+		compatible = "ti,tmp75";
+		reg = <0x48>;
+	};
+	hpm_outlet_temp: tmp75@4e {
+		compatible = "ti,tmp75";
+		reg = <0x4e>;
+	};
+};
+
+&i3c2 {
+	i2c-scl-hz = <400000>;
+	pinctrl-0 = <&pinctrl_i3c2>;
+	pinctrl-1 = <&pinctrl_i3c2_sleep>;
+	pinctrl-names = "default", "sleep";
+	status = "okay";
+};
+
 &lpspi3 {
 	cs-gpios = <&gpio2 8 GPIO_ACTIVE_LOW>;
 	num-cs = <2>;
@@ -722,6 +746,13 @@
 		>;
 	};
 
+	pinctrl_i3c2_sleep: i3c2sleepgrp {
+		fsl,pins = <
+			IMX94_PAD_GPIO_IO01__GPIO2_IO1			0x31e
+			IMX94_PAD_GPIO_IO02__GPIO2_IO2			0x31e
+		>;
+	};
+
 	pinctrl_ioexpander_int2: ioexpanderint2grp {
 		fsl,pins = <
 			IMX94_PAD_CCM_CLKO4__GPIO4_IO3		0x31e
@@ -752,6 +783,13 @@
 		fsl,pins = <
 			IMX94_PAD_GPIO_IO18__LPI2C4_SDA		0x40000b9e
 			IMX94_PAD_GPIO_IO19__LPI2C4_SCL		0x40000b9e
+		>;
+	};
+
+	pinctrl_lpi2c5: lpi2c5grp {
+		fsl,pins = <
+			IMX94_PAD_GPIO_IO27__LPI2C5_SDA			0x40000b9e
+			IMX94_PAD_GPIO_IO26__LPI2C5_SCL			0x40000b9e
 		>;
 	};
 

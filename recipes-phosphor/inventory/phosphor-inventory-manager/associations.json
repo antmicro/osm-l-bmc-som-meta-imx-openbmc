@@ -11,8 +11,8 @@
                 },
                 "paths":
                 [
-                    "/xyz/openbmc_project/sensors/temperature/temp1",
-                    "/xyz/openbmc_project/sensors/temperature/temp2"
+                    "/xyz/openbmc_project/sensors/temperature/HPM_Inlet",
+                    "/xyz/openbmc_project/sensors/temperature/HPM_Outlet"
                 ]
             }
         ]
