@@ -1,0 +1,26 @@
+From: Sebastian Mroz <smroz@antmicro.com>
+Date: Wed, 22 Apr 2026 23:22:00 +0200
+Subject: [PATCH] imx94: use lpuart6 for BL31 console
+
+Route the i.MX94 BL31 console to lpuart6
+
+Upstream-Status: Inappropriate [board-specific console routing]
+
+---
+ plat/imx/imx9/imx94/include/platform_def.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/plat/imx/imx9/imx94/include/platform_def.h b/plat/imx/imx9/imx94/include/platform_def.h
+--- a/plat/imx/imx9/imx94/include/platform_def.h
++++ b/plat/imx/imx9/imx94/include/platform_def.h
+@@ -52,7 +52,7 @@
+ #define MAX_MMAP_REGIONS		32
+ #endif
+ 
+-#define IMX_LPUART_BASE			0x44380000
++#define IMX_LPUART_BASE			0x425a0000
+ 
+ #define IMX_BOOT_UART_CLK_IN_HZ		24000000 /* Select 24MHz oscillator */
+ #define IMX_CONSOLE_BAUDRATE		4000000
+-- 
+2.43.0

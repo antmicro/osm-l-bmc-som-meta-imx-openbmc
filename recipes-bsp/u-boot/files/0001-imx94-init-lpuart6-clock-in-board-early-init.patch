@@ -1,0 +1,33 @@
+From: Sebastian Mroz <smroz@antmicro.com>
+Date: Wed, 22 Apr 2026 20:02:00 +0200
+Subject: [PATCH 1/1] imx94: init lpuart6 clock in board_early_init_f
+
+Add LPUART6 support to init_uart_clk() and switch board early init
+to configure the lpuart6 clock (24MHz) instead of lpuart1.
+Without this the lpuart6 serial probe fails in u-boot proper because
+clk_get_rate() returns 0 before the clock parent/rate are configured.
+
+Upstream-Status: Inappropriate
+---
+--- a/arch/arm/mach-imx/imx9/scmi/clock.c
++++ b/arch/arm/mach-imx/imx9/scmi/clock.c
+@@ -56,6 +56,9 @@ void init_uart_clk(u32 index)
+ 	case 2:
+ 		clock_id = SCMI_CLK(LPUART3);
+ 		break;
++	case 5:
++		clock_id = SCMI_CLK(LPUART6);
++		break;
+ 	default:
+ 		return;
+ 	}
+--- a/board/freescale/imx94_evk/imx94_evk.c
++++ b/board/freescale/imx94_evk/imx94_evk.c
+@@ -28,4 +28,4 @@ int board_early_init_f(void)
+ {
+-	init_uart_clk(0);
++	init_uart_clk(5);
+ 	return 0;
+ }
+--
+2.51.0

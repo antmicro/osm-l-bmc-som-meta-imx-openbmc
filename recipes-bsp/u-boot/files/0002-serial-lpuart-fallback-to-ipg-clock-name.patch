@@ -1,0 +1,25 @@
+From: Sebastian Mroz <smroz@antmicro.com>
+Date: Wed, 22 Apr 2026 23:15:00 +0200
+Subject: [PATCH 2/2] serial: lpuart: fallback to ipg clock name
+
+The i.MX94 LPUART nodes expose the UART clock as "ipg". Fall back to
+that clock name when the generic "per" lookup is not present.
+
+Upstream-Status: Inappropriate
+---
+ drivers/serial/serial_lpuart.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+--- a/drivers/serial/serial_lpuart.c
++++ b/drivers/serial/serial_lpuart.c
+@@ -117,6 +117,8 @@ static int get_lpuart_clk_rate(struct udevice *dev, u32 *clk_rate)
+ 		name = "per";
+ 
+ 	ret = clk_get_by_name(dev, name, &clk);
++	if (ret && plat->devtype != DEV_MX7ULP)
++		ret = clk_get_by_name(dev, "ipg", &clk);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to get clk: %d\n", ret);
+ 		return ret;
+-- 
+2.51.0
