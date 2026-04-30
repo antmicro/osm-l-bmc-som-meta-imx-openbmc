@@ -1,0 +1,40 @@
+From c39e40670726fec4eaea0ade01f40dea2d9561b4 Mon Sep 17 00:00:00 2001
+From: Sebastian Mroz <smroz@antmicro.com>
+Date: Thu, 30 Apr 2026 19:25:25 +0200
+Subject: [PATCH] imx94: boot OpenBMC from SPI NOR by default
+
+Add a default SPI NOR boot path.
+
+Upstream-Status: Inappropriate [board-specific]
+---
+ board/freescale/imx94_evk/imx94_evk.env | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/board/freescale/imx94_evk/imx94_evk.env b/board/freescale/imx94_evk/imx94_evk.env
+index 8288641..a6abbc6 100644
+--- a/board/freescale/imx94_evk/imx94_evk.env
++++ b/board/freescale/imx94_evk/imx94_evk.env
+@@ -114,8 +114,19 @@ netboot=echo Booting from net ...;
+ 				fi;
+ 			fi;
+ 		fi;
++spi_fit_offset=0x800000
++spi_fit_size=0x2000000
++spi_rootfs_offset=0x3000000
++spi_rootfs_size=0x3aa8000
++ramdisk_addr_r=0x98000000
++spiboot=echo Booting from SPI NOR ...;
++		sf probe;
++		sf read ${loadaddr} ${spi_fit_offset} ${spi_fit_size};
++		sf read ${ramdisk_addr_r} ${spi_rootfs_offset} ${spi_rootfs_size};
++		bootm ${loadaddr} ${ramdisk_addr_r}:${spi_rootfs_size} ${loadaddr}#conf-imx943-dc-scm.dtb
+ bsp_bootcmd=echo Running BSP bootcmd ...;
+-			mmc dev ${mmcdev}; if mmc rescan; then
++		run spiboot;
++		mmc dev ${mmcdev}; if mmc rescan; then
+ 			if run loadbootscript; then
+ 				run bootscript;
+ 			else
+-- 
+2.54.0
+
